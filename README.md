@@ -46,15 +46,32 @@ locale is missing a key, a job, a skill group, an education entry or a case-stud
 ## Content workflow
 
 - `<Todo>…</Todo>` in MDX renders only in `npm run dev`; production builds drop it. Run `npm run todos` before publishing.
-- Set `draft: true` in a case study's frontmatter to keep it out of production.
+- Set `draft: true` in the frontmatter of a case study, project or early project to keep it out of production (it still shows in `npm run dev`).
 
 ## Environment
 
 Copy `.env.example` to `.env`:
 
-- `SITE_URL` — public URL (canonical links, sitemap, OG tags).
+- `SITE_URL` — public URL (canonical links, sitemap, `robots.txt`, OG tags). On Vercel it defaults to the project's production URL; set it once the custom domain is live.
 - `PUBLIC_MEDIA_BASE_URL` — CloudFront URL of the media bucket. Videos are hidden when unset.
-  Expected keys: `archive/control.mp4`, `archive/comandero.mp4`, `archive/techno-kaab.mp4`, plus any `video` set in a case study.
+  Expected keys: `archive/control.mp4`, plus any `video` set in a case study.
+
+## Media (demo videos)
+
+Videos and posters live in a private S3 bucket served through CloudFront (Origin Access Control),
+defined with AWS CDK in `infra/`. They never go in the repo: keep them in a local `media/` folder
+(gitignored) with the same layout as the keys, e.g. `media/archive/comandero.mp4`.
+
+```sh
+cd infra && npm ci
+AWS_PROFILE=jcc-macro npm run deploy       # creates the stack, writes cdk-outputs.json
+AWS_PROFILE=jcc-macro npm run media:sync   # uploads ../media/ to the bucket
+```
+
+Set the `MediaBaseUrl` output as `PUBLIC_MEDIA_BASE_URL` (hosting provider and `.env`). Videos use
+`preload="none"`, so nothing but the optional poster image loads until the visitor presses play.
+Add `poster:` next to `video:` in the frontmatter (a small JPG/WebP frame) so the player is not a black box.
+Files are cached as immutable: to replace one, upload it under a new name and update the frontmatter.
 
 ## Deploy
 

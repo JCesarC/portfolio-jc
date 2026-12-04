@@ -3,6 +3,8 @@ title: Techno Kaab — offline survey app
 # TODO(julio): add year
 kind: University project
 order: 2
+# Hidden: little relevance to the current profile. Remove `draft` to show it again.
+draft: true
 stack: [Java, Android, Spring Boot, PostgreSQL, REST]
 repos:
   - { label: Android app, url: 'https://github.com/JCesarC/App-encuestas' }

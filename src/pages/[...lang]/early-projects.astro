@@ -52,7 +52,13 @@ const projects = await Promise.all(
               </ul>
             )}
           </div>
-          {entry.data.video && <Video src={entry.data.video} label={`${t('video.label')}: ${entry.data.title}`} />}
+          {entry.data.video && (
+            <Video
+              src={entry.data.video}
+              poster={entry.data.poster}
+              label={`${t('video.label')}: ${entry.data.title}`}
+            />
+          )}
         </article>
       ))}
     </div>

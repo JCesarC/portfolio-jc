@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-infra",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AWS infrastructure (CDK) for the portfolio's demo videos: private S3 bucket behind CloudFront",
+  "type": "module",
+  "scripts": {
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "deploy": "cdk deploy --outputs-file cdk-outputs.json",
+    "media:sync": "node scripts/sync-media.mjs"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.277.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "aws-cdk": "^2.1148.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.2"
+  }
+}

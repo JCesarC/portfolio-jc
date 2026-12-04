@@ -59,7 +59,10 @@ const archive = defineCollection({
     order: z.number(),
     stack: z.array(z.string()),
     repos: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    /** Paths relative to PUBLIC_MEDIA_BASE_URL. The poster is the only thing loaded before play. */
     video: z.string().optional(),
+    poster: z.string().optional(),
+    draft: z.boolean().default(false),
   }),
 });
 

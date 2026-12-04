@@ -4,8 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// Set SITE_URL in the hosting provider once the domain is decided.
-const site = process.env.SITE_URL ?? 'http://localhost:4321';
+// Public URL for canonical links, hreflang, OG tags, the sitemap and robots.txt.
+// SITE_URL wins (set it once the custom domain is live). On Vercel it falls back to the
+// project's production URL, so previews and the first deploy never point at localhost.
+const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site = process.env.SITE_URL ?? (vercelProduction ? `https://${vercelProduction}` : 'http://localhost:4321');
 
 // https://astro.build/config
 export default defineConfig({

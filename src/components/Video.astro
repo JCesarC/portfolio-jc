@@ -4,6 +4,8 @@ import { PUBLIC_MEDIA_BASE_URL } from 'astro:env/client';
 /**
  * Demo video served from object storage (S3 + CloudFront).
  * Set PUBLIC_MEDIA_BASE_URL; when it is missing the video is not rendered.
+ * `preload="none"`: no video bytes are requested until the visitor presses play; only the
+ * poster image (if any) loads with the page.
  */
 interface Props {
   src: string;
