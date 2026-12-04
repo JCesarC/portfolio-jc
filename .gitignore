@@ -1,5 +1,12 @@
 # build output
 dist/
+
+# local demo videos and posters (uploaded to S3 with `npm run media:sync` in infra/)
+media/
+
+# CDK
+infra/cdk.out/
+infra/cdk-outputs.json
 # generated types
 .astro/
 

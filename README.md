@@ -56,6 +56,23 @@ Copy `.env.example` to `.env`:
 - `PUBLIC_MEDIA_BASE_URL` — CloudFront URL of the media bucket. Videos are hidden when unset.
   Expected keys: `archive/control.mp4`, `archive/comandero.mp4`, plus any `video` set in a case study.
 
+## Media (demo videos)
+
+Videos and posters live in a private S3 bucket served through CloudFront (Origin Access Control),
+defined with AWS CDK in `infra/`. They never go in the repo: keep them in a local `media/` folder
+(gitignored) with the same layout as the keys, e.g. `media/archive/comandero.mp4`.
+
+```sh
+cd infra && npm ci
+AWS_PROFILE=jcc-macro npm run deploy       # creates the stack, writes cdk-outputs.json
+AWS_PROFILE=jcc-macro npm run media:sync   # uploads ../media/ to the bucket
+```
+
+Set the `MediaBaseUrl` output as `PUBLIC_MEDIA_BASE_URL` (hosting provider and `.env`). Videos use
+`preload="none"`, so nothing but the optional poster image loads until the visitor presses play.
+Add `poster:` next to `video:` in the frontmatter (a small JPG/WebP frame) so the player is not a black box.
+Files are cached as immutable: to replace one, upload it under a new name and update the frontmatter.
+
 ## Deploy
 
 Static output (`dist/`). Works on Vercel, Cloudflare Pages or Netlify with the default Astro preset; set the two env vars above.
