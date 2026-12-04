@@ -71,6 +71,8 @@ const ogImage = new URL('/og.png', Astro.site);
         document.documentElement.classList.toggle('dark', dark);
       })();
     </script>
+    <!-- Vercel Web Analytics: cookieless page views (enable it in the Vercel project first). -->
+    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
   </head>
   <body class="min-h-dvh">
     <a
