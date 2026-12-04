@@ -3,6 +3,8 @@
 Personal site of Julio César Cantún Páez, Software Engineer focused on AI / LLM applications.
 Bilingual (English at `/`, Spanish at `/es/`), fully static, no client-side framework.
 
+Live at **[juliocantun.dev](https://juliocantun.dev)**.
+
 ## Stack
 
 - **Astro 7** with content collections and MDX for case studies
