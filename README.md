@@ -75,4 +75,6 @@ Files are cached as immutable: to replace one, upload it under a new name and up
 
 ## Deploy
 
-Static output (`dist/`). Works on Vercel, Cloudflare Pages or Netlify with the default Astro preset; set the two env vars above.
+Static output (`dist/`), hosted on Vercel with the default Astro preset and Git integration (every push to `main` deploys).
+`vercel.json` adds the trailing-slash redirect (matching `trailingSlash: 'always'`), security headers and
+long-lived caching for hashed assets. Page views use Vercel Web Analytics (cookieless), loaded only in production builds.

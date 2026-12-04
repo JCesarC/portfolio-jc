@@ -1,0 +1,7 @@
+# Not needed to build the site: keeps `vercel` CLI uploads small and local-only files private.
+media/
+infra/
+dist/
+.astro/
+.env
+.env.*
