@@ -24,7 +24,7 @@ export async function getProjects(locale: Locale) {
 }
 
 export async function getArchive(locale: Locale) {
-  return (await getCollection('archive', (e) => localeOf(e) === locale)).sort(byOrder);
+  return (await getCollection('archive', (e) => localeOf(e) === locale && visible(e.data.draft))).sort(byOrder);
 }
 
 /**

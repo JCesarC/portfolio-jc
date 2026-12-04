@@ -60,6 +60,7 @@ const archive = defineCollection({
     stack: z.array(z.string()),
     repos: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     video: z.string().optional(),
+    draft: z.boolean().default(false),
   }),
 });
 

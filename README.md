@@ -46,7 +46,7 @@ locale is missing a key, a job, a skill group, an education entry or a case-stud
 ## Content workflow
 
 - `<Todo>…</Todo>` in MDX renders only in `npm run dev`; production builds drop it. Run `npm run todos` before publishing.
-- Set `draft: true` in a case study's frontmatter to keep it out of production.
+- Set `draft: true` in the frontmatter of a case study, project or early project to keep it out of production (it still shows in `npm run dev`).
 
 ## Environment
 
@@ -54,7 +54,7 @@ Copy `.env.example` to `.env`:
 
 - `SITE_URL` — public URL (canonical links, sitemap, OG tags).
 - `PUBLIC_MEDIA_BASE_URL` — CloudFront URL of the media bucket. Videos are hidden when unset.
-  Expected keys: `archive/control.mp4`, `archive/comandero.mp4`, `archive/techno-kaab.mp4`, plus any `video` set in a case study.
+  Expected keys: `archive/control.mp4`, `archive/comandero.mp4`, plus any `video` set in a case study.
 
 ## Deploy
 
