@@ -54,7 +54,7 @@ Copy `.env.example` to `.env`:
 
 - `SITE_URL` — public URL (canonical links, sitemap, `robots.txt`, OG tags). On Vercel it defaults to the project's production URL; set it once the custom domain is live.
 - `PUBLIC_MEDIA_BASE_URL` — CloudFront URL of the media bucket. Videos are hidden when unset.
-  Expected keys: `archive/control.mp4`, `archive/comandero.mp4`, plus any `video` set in a case study.
+  Expected keys: `archive/control.mp4`, plus any `video` set in a case study.
 
 ## Media (demo videos)
 

@@ -38,7 +38,7 @@
       "company": "Freelance",
       "start": "2021-08",
       "end": "2022-01",
-      "stack": ["Node.js", "Express", "PostgreSQL", "Angular", "TypeScript"]
+      "stack": ["Node.js", "Express", "TypeORM", "MySQL", "Angular", "TypeScript"]
     }
   ],
   "education": [
