@@ -95,33 +95,30 @@
   --tw-prose-quotes: var(--color-ink);
   --tw-prose-code: var(--color-ink);
 }
-/* Numbered sections with a divider, so long case studies are easy to scan. */
-.prose-case {
-  counter-reset: section;
-}
+/*
+ * Case study and project sections. They are not a sequence, so they carry no numbers;
+ * a faint rule above each heading marks where the previous section ends.
+ */
 .prose-case h2 {
-  counter-increment: section;
-  margin-top: 3.5rem;
-  margin-bottom: 1.25rem;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
   padding-top: 2.5rem;
   border-top: 1px solid var(--color-line);
   font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.25;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
-.prose-case h2:first-child {
+@media (width >= 40rem) {
+  .prose-case h2 {
+    font-size: 1.75rem;
+  }
+}
+.prose-case > h2:first-child {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
-}
-.prose-case h2::before {
-  content: counter(section, decimal-leading-zero);
-  display: block;
-  margin-bottom: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
 }
 /* Bold lead-ins in lists read as mini headings. */
 .prose-case li > strong:first-child {
