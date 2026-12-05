@@ -14,7 +14,8 @@
   --color-ink: #14213d;
   --color-muted: #55607a;
   --color-line: #e4e0d6;
-  --color-accent: #9a7329;
+  /* A shade darker than the CV's #9a7329 so small gold text passes WCAG AA (4.5:1) on every light surface. */
+  --color-accent: #876421;
   --color-accent-soft: #f3ead8;
 }
 
