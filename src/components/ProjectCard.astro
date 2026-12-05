@@ -45,6 +45,12 @@ const secondary = `${btn} border border-(--color-line) hover:bg-(--color-accent-
       )}
     </div>
     <p class="mt-1 text-sm text-(--color-muted)">{year ? `${kind}, ${year}` : kind}</p>
+    {/* Drafts only render in `npm run dev`; label them so they are not mistaken for published work. */}
+    {import.meta.env.DEV && entry.data.draft && (
+      <p class="mt-3 inline-flex rounded-md border border-dashed border-(--color-accent) px-2 py-0.5 font-mono text-xs text-(--color-accent)">
+        Draft: hidden in production
+      </p>
+    )}
     <p class="mt-4 leading-relaxed">{tagline}</p>
 
     <div class="mt-5">
