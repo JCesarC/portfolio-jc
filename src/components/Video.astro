@@ -11,8 +11,10 @@ interface Props {
   src: string;
   poster?: string;
   label: string;
+  /** CSS aspect ratio of the recording, e.g. "1280 / 627". */
+  ratio?: string;
 }
-const { src, poster, label } = Astro.props;
+const { src, poster, label, ratio = '16 / 9' } = Astro.props;
 const base = PUBLIC_MEDIA_BASE_URL?.replace(/\/$/, '');
 const url = (p: string) => `${base}/${p.replace(/^\//, '')}`;
 ---
@@ -20,7 +22,8 @@ const url = (p: string) => `${base}/${p.replace(/^\//, '')}`;
 {base && (
   <figure class="not-prose overflow-hidden rounded-xl border border-(--color-line) bg-(--color-surface)">
     <video
-      class="aspect-video w-full bg-black"
+      class="w-full bg-black"
+      style={`aspect-ratio: ${ratio}`}
       controls
       muted
       playsinline

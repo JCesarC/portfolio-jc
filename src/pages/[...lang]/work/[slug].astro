@@ -13,7 +13,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { locale, entry, next } = Astro.props;
 const t = useTranslations(locale);
 const { Content } = await render(entry);
-const { title, summary, stack, impact, video, poster, company, job } = entry.data;
+const { title, summary, stack, impact, video, poster, videoRatio, company, job } = entry.data;
 // The role held and the legal owner of the product, e.g. "Chiplo / Fintecimal" (job is validated in content.config.ts).
 const { role, company: owner } = jobs(locale).find((j) => j.id === job)!;
 ---
@@ -29,6 +29,7 @@ const { role, company: owner } = jobs(locale).find((j) => j.id === job)!;
     impact={impact}
     video={video}
     poster={poster}
+    videoRatio={videoRatio}
     back={{ href: `${localePath(locale, '/')}#experience`, label: t('case.back') }}
     next={
       next && { href: localePath(locale, `/work/${slugOf(next)}/`), label: next.data.title, kicker: t('case.next') }

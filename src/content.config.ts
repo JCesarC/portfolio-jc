@@ -21,6 +21,8 @@ const work = defineCollection({
     /** Path relative to PUBLIC_MEDIA_BASE_URL (S3 + CloudFront), e.g. "work/llm-capacity.mp4". */
     video: z.string().optional(),
     poster: z.string().optional(),
+    /** Aspect ratio of the recording as CSS, e.g. "1280 / 627", so the player has no black bars. Default 16 / 9. */
+    videoRatio: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -55,6 +57,8 @@ const projects = defineCollection({
       /** Paths relative to PUBLIC_MEDIA_BASE_URL. The poster is the only thing loaded before play. */
       video: z.string().optional(),
       poster: z.string().optional(),
+      /** Aspect ratio of the recording as CSS, e.g. "1280 / 627", so the player has no black bars. Default 16 / 9. */
+      videoRatio: z.string().optional(),
       /** Video length shown on the card, e.g. "2:29". */
       duration: z.string().optional(),
       draft: z.boolean().default(false),

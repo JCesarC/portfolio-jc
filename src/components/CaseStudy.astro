@@ -20,6 +20,7 @@ interface Props {
   impact: { value: string; label: string }[];
   video?: string;
   poster?: string;
+  videoRatio?: string;
   links?: Link[];
   /** Placeholder shown next to the links while a demo is not deployed yet (e.g. "Demo coming soon"). */
   soon?: string;
@@ -40,6 +41,7 @@ const {
   impact,
   video,
   poster,
+  videoRatio,
   links = [],
   soon,
   note,
@@ -107,7 +109,7 @@ const t = useTranslations(locale);
 
   {video && (
     <div id="demo" class="mt-10 max-w-3xl scroll-mt-24">
-      <Video src={video} poster={poster} label={`${t('video.label')}: ${title}`} />
+      <Video src={video} poster={poster} ratio={videoRatio} label={`${t('video.label')}: ${title}`} />
     </div>
   )}
 
