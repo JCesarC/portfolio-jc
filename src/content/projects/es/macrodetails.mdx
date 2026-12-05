@@ -36,8 +36,6 @@ En desarrollo activo rumbo a una primera demo pública. Lo construido hasta ahor
 
 ## Decisiones de arquitectura
 
-Cada decisión está documentada como un ADR en el repositorio.
-
 - **Un solo monorepo.** Una versión anterior vivía en dos repositorios, con los tipos de la API copiados a mano en el frontend. Ahora la web y la API comparten contratos, y un cambio que toca ambas va en un solo pull request.
 - **Un monolito modular, hexagonal dentro de cada módulo.** La API se divide primero por módulo de negocio (catálogo, pedidos, proveedores, AI) y después por capas. El dominio no sabe nada de MongoDB, NestJS ni Stripe, y los módulos solo se comunican por su API pública o por eventos de dominio. Los microservicios llegan después, solo donde se justifiquen.
 - **NestJS en lugar de Express cableado a mano.** Los módulos e inyección de dependencias integrados encajan con el monolito modular y eliminan el código repetido de conectar todo a mano.
