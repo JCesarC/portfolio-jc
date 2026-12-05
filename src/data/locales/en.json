@@ -15,10 +15,6 @@
       {
         "value": "~2",
         "label": "years as sole engineer on two platforms"
-      },
-      {
-        "value": "10+",
-        "label": "repos moved to GitHub Actions CI/CD"
       }
     ]
   },

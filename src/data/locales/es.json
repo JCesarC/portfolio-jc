@@ -15,10 +15,6 @@
       {
         "value": "~2",
         "label": "años como único ingeniero de dos plataformas"
-      },
-      {
-        "value": "10+",
-        "label": "repos migrados a CI/CD con GitHub Actions"
       }
     ]
   },
