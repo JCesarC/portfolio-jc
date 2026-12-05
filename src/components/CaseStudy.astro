@@ -106,7 +106,7 @@ const t = useTranslations(locale);
   )}
 
   {video && (
-    <div class="mt-10 max-w-3xl">
+    <div id="demo" class="mt-10 max-w-3xl scroll-mt-24">
       <Video src={video} poster={poster} label={`${t('video.label')}: ${title}`} />
     </div>
   )}

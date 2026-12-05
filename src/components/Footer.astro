@@ -1,6 +1,6 @@
 ---
 import { site } from '../data';
-import { localePath, useTranslations, type Locale } from '../i18n/ui';
+import { useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -8,7 +8,6 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const links = [
-  { href: localePath(locale, '/early-projects/'), label: t('footer.archive') },
   { href: site.links.github, label: 'GitHub', rel: 'me' },
   { href: site.links.linkedin, label: 'LinkedIn', rel: 'me' },
   { href: site.links.source, label: t('footer.source') },

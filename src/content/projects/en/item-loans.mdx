@@ -1,0 +1,40 @@
+---
+title: Lab equipment loans
+tagline: A web app that tracks which equipment each student borrows and when it is due back. Deployed at my university's networks and electronics lab.
+summary: A full-stack app for the Networks and Electronics Laboratory of the Instituto Tecnológico Superior de Escárcega. Lab staff register equipment and borrowers, lend one or more items with a due date, and see which loans are overdue. I built it as a university project and it was deployed in the lab.
+order: 2
+kind: University project
+year: 2021 – 2022
+status: archived
+stack: [Angular, Node.js, Express, TypeORM, PostgreSQL, Docker]
+repos:
+  - { label: Frontend code, url: 'https://github.com/JCesarC/App-Prestamo-de-articulos' }
+  - { label: Backend code, url: 'https://github.com/JCesarC/API-App-Prestamos' }
+cover: ../../../assets/projects/item-loans.jpg
+coverAlt: Dashboard of the lab loan app, with counts of loans, today's loans, items and registered users.
+video: archive/control.mp4
+poster: archive/control.jpg
+duration: '2:29'
+---
+
+## What it does
+
+- **Dashboard** with the number of loans, today's loans, items and users, plus a quick-loan form.
+- **Inventory** of equipment with category, shelf location, code and stock.
+- **Borrowers** registered by student ID or staff code, as students, teachers or administrative staff.
+- **Loans** of one or more items, with a due date, a return date and comments. Overdue loans are flagged.
+- **Reports** section for the lab staff.
+
+## How it's built
+
+An Angular 12 app with Angular Material talks to a REST API in Node.js and Express. The API uses TypeORM over PostgreSQL, signs staff in with JSON Web Tokens and runs in a Docker container.
+
+## Looking back
+
+This was one of my first full-stack apps. Here is what I would change today:
+
+- **Password storage.** Passwords are hashed with MD5. I would use a slow, salted hash such as Argon2id or bcrypt.
+- **Authorization on the server.** Only the user routes check the token; the rest rely on the route guard in the Angular app. Every API route should verify the token itself.
+- **Secret management.** I would load the token signing key from a secret manager such as AWS Secrets Manager, rotate it, and give tokens an expiry.
+- **Dates as text.** Loan and due dates are stored as strings. Date columns would let the database find overdue loans directly.
+- **Tests.** The loan rules (stock and due dates) have no automated tests. I would cover them before each deploy.

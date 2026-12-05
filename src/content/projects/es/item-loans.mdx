@@ -1,0 +1,40 @@
+---
+title: Control de préstamos del laboratorio
+tagline: Una app web que registra qué equipo se lleva cada alumno y cuándo debe devolverlo. Desplegada en el laboratorio de redes y electrónica de mi universidad.
+summary: Una aplicación full stack para el Laboratorio de Redes y Electrónica del Instituto Tecnológico Superior de Escárcega. El personal registra equipo y usuarios, presta uno o varios artículos con fecha límite y ve qué préstamos están vencidos. La construí como proyecto universitario y se desplegó en el laboratorio.
+order: 2
+kind: Proyecto universitario
+year: 2021 – 2022
+status: archived
+stack: [Angular, Node.js, Express, TypeORM, PostgreSQL, Docker]
+repos:
+  - { label: Código del frontend, url: 'https://github.com/JCesarC/App-Prestamo-de-articulos' }
+  - { label: Código del backend, url: 'https://github.com/JCesarC/API-App-Prestamos' }
+cover: ../../../assets/projects/item-loans.jpg
+coverAlt: Tablero de la app de préstamos del laboratorio, con el total de préstamos, préstamos de hoy, artículos y usuarios registrados.
+video: archive/control.mp4
+poster: archive/control.jpg
+duration: '2:29'
+---
+
+## Qué hace
+
+- **Tablero** con el número de préstamos, préstamos del día, artículos y usuarios, más un formulario de préstamo rápido.
+- **Inventario** de equipo con categoría, ubicación en estante, código y existencias.
+- **Usuarios** registrados por matrícula o código, como alumnos, docentes o personal administrativo.
+- **Préstamos** de uno o varios artículos, con fecha límite, fecha de devolución y comentarios. Los préstamos vencidos quedan marcados.
+- **Reportes** para el personal del laboratorio.
+
+## Cómo está construida
+
+Una app en Angular 12 con Angular Material consume una API REST en Node.js y Express. La API usa TypeORM sobre PostgreSQL, autentica al personal con JSON Web Tokens y corre en un contenedor Docker.
+
+## En retrospectiva
+
+Fue una de mis primeras apps full stack. Esto es lo que cambiaría hoy:
+
+- **Contraseñas.** Se guardan con MD5. Usaría un hash lento y con sal, como Argon2id o bcrypt.
+- **Autorización en el servidor.** Solo las rutas de usuarios validan el token; las demás dependen del guard de rutas de Angular. Cada ruta de la API debería validar el token por su cuenta.
+- **Manejo de secretos.** Cargaría la llave que firma los tokens desde un gestor de secretos como AWS Secrets Manager, la rotaría y les daría expiración a los tokens.
+- **Fechas como texto.** Las fechas de préstamo y límite se guardan como cadenas. Con columnas de fecha, la base de datos encontraría los préstamos vencidos directamente.
+- **Pruebas.** Las reglas de préstamo (existencias y fechas límite) no tienen pruebas automatizadas. Las cubriría antes de cada despliegue.
