@@ -79,4 +79,4 @@ Files are cached as immutable: to replace one, upload it under a new name and up
 
 Static output (`dist/`), hosted on Vercel with the default Astro preset and Git integration (every push to `main` deploys).
 `vercel.json` adds the trailing-slash redirect (matching `trailingSlash: 'always'`), security headers and
-long-lived caching for hashed assets. Page views use Vercel Web Analytics (cookieless), loaded only in production builds.
+long-lived caching for hashed assets. Page views use Vercel Web Analytics (cookieless) through `@vercel/analytics`.
