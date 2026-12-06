@@ -12,6 +12,8 @@ const { profile } = content(locale);
 const cv = site.cv[locale];
 const btn = 'inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors';
 const secondary = `${btn} border border-(--color-line) hover:bg-(--color-accent-soft)`;
+// One column per highlight, so two or three spread across the full width.
+const cols: Record<number, string> = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };
 ---
 
 <section class="container-page pt-16 pb-20 sm:pt-24 sm:pb-28" aria-labelledby="hero-title">
@@ -50,7 +52,7 @@ const secondary = `${btn} border border-(--color-line) hover:bg-(--color-accent-
     </div>
   </div>
 
-  <dl class="mt-14 grid gap-6 border-t border-(--color-line) pt-8 sm:grid-cols-3">
+  <dl class={`mt-14 grid gap-6 border-t border-(--color-line) pt-8 ${cols[profile.highlights.length] ?? cols[3]}`}>
     {profile.highlights.map((h) => (
       <div>
         <dt class="sr-only">{h.label}</dt>

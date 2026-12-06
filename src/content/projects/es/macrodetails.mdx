@@ -1,10 +1,15 @@
 ---
 title: MacroDetails
+tagline: Un asistente de regalos con AI sobre un marketplace de artesanos locales de Campeche, México. La tienda funciona con datos de prueba mientras construyo el asistente.
 summary: Un asistente de regalos con AI sobre un marketplace curado de artesanos locales, empezando en Campeche, México. Le dices para quién es el regalo, la ocasión y tu presupuesto, y te recomienda productos reales del catálogo y los programa para la fecha indicada.
 order: 1
+kind: Proyecto personal
 status: building
 stack: [Next.js, NestJS, TypeScript, MongoDB Atlas, Zod, AWS CDK]
-repo: https://github.com/JCesarC/macrodetails-app
+repos:
+  - { label: Código, url: 'https://github.com/JCesarC/macrodetails-app' }
+cover: ../../../assets/projects/macrodetails.png
+coverAlt: Página de inicio de la tienda de MacroDetails, con categorías de regalos como flores, postres y chocolates.
 # TODO: agregar `demo:` (URL desplegada) y `video:` cuando la demo esté en línea; la etiqueta "Demo próximamente" desaparece sola.
 ---
 
@@ -30,8 +35,6 @@ En desarrollo activo rumbo a una primera demo pública. Lo construido hasta ahor
 - **Evals en CI**, trazas del LLM y costo por conversación, rate limiting y un tope diario de gasto en AI.
 
 ## Decisiones de arquitectura
-
-Cada decisión está documentada como un ADR en el repositorio.
 
 - **Un solo monorepo.** Una versión anterior vivía en dos repositorios, con los tipos de la API copiados a mano en el frontend. Ahora la web y la API comparten contratos, y un cambio que toca ambas va en un solo pull request.
 - **Un monolito modular, hexagonal dentro de cada módulo.** La API se divide primero por módulo de negocio (catálogo, pedidos, proveedores, AI) y después por capas. El dominio no sabe nada de MongoDB, NestJS ni Stripe, y los módulos solo se comunican por su API pública o por eventos de dominio. Los microservicios llegan después, solo donde se justifiquen.

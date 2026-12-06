@@ -12,24 +12,25 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { locale, entry, next } = Astro.props;
 const t = useTranslations(locale);
 const { Content } = await render(entry);
-const { title, summary, status, stack, impact, video, poster, repo, demo } = entry.data;
+const { title, summary, kind, year, status, stack, impact, video, poster, videoRatio, repos, demo } = entry.data;
 const links = [
   ...(demo ? [{ href: demo, label: t('projects.demo') }] : []),
-  ...(repo ? [{ href: repo, label: t('projects.repo') }] : []),
+  ...repos.map((r) => ({ href: r.url, label: r.label })),
 ];
 ---
 
 <BaseLayout locale={locale} title={title} description={summary}>
   <CaseStudy
     locale={locale}
-    eyebrow={t('project.eyebrow')}
+    eyebrow={year ? `${kind} · ${year}` : kind}
     title={title}
     summary={summary}
     stack={stack}
-    status={t(`projects.status.${status}`)}
+    status={status === 'archived' ? undefined : t(`projects.status.${status}`)}
     impact={impact}
     video={video}
     poster={poster}
+    videoRatio={videoRatio}
     links={links}
     soon={!demo && status === 'building' ? t('projects.soon') : undefined}
     back={{ href: `${localePath(locale, '/')}#projects`, label: t('project.back') }}

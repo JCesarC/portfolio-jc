@@ -21,49 +21,48 @@ const work = defineCollection({
     /** Path relative to PUBLIC_MEDIA_BASE_URL (S3 + CloudFront), e.g. "work/llm-capacity.mp4". */
     video: z.string().optional(),
     poster: z.string().optional(),
+    /** Aspect ratio of the recording as CSS, e.g. "1280 / 627", so the player has no black bars. Default 16 / 9. */
+    videoRatio: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
 
 /**
- * Personal projects (the "Projects" section). One file per locale: src/content/projects/<locale>/<slug>.mdx
- * The MDX body becomes the project's detail page.
+ * Projects shown on the home page (personal and university). One file per locale:
+ * src/content/projects/<locale>/<slug>.mdx. The MDX body becomes the project's detail page.
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    order: z.number(),
-    status: z.enum(['building', 'live', 'archived']),
-    stack: z.array(z.string()),
-    repo: z.url().optional(),
-    demo: z.url().optional(),
-    impact: z
-      .array(z.object({ value: z.string(), label: z.string() }))
-      .max(3)
-      .default([]),
-    video: z.string().optional(),
-    poster: z.string().optional(),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      /** One sentence for the home page card. The longer `summary` opens the detail page. */
+      tagline: z.string(),
+      summary: z.string(),
+      order: z.number(),
+      /** What kind of project it is, e.g. "Personal project" or "University project". */
+      kind: z.string(),
+      year: z.string().optional(),
+      status: z.enum(['building', 'live', 'archived']),
+      stack: z.array(z.string()),
+      repos: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+      demo: z.url().optional(),
+      impact: z
+        .array(z.object({ value: z.string(), label: z.string() }))
+        .max(3)
+        .default([]),
+      /** Screenshot for the home page card (2:1), optimized at build time. */
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      /** Paths relative to PUBLIC_MEDIA_BASE_URL. The poster is the only thing loaded before play. */
+      video: z.string().optional(),
+      poster: z.string().optional(),
+      /** Aspect ratio of the recording as CSS, e.g. "1280 / 627", so the player has no black bars. Default 16 / 9. */
+      videoRatio: z.string().optional(),
+      /** Video length shown on the card, e.g. "2:29". */
+      duration: z.string().optional(),
+      draft: z.boolean().default(false),
+    }),
 });
 
-/** Early university and freelance projects, shown on a separate page. */
-const archive = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/archive' }),
-  schema: z.object({
-    title: z.string(),
-    year: z.string().optional(),
-    kind: z.string(),
-    order: z.number(),
-    stack: z.array(z.string()),
-    repos: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
-    /** Paths relative to PUBLIC_MEDIA_BASE_URL. The poster is the only thing loaded before play. */
-    video: z.string().optional(),
-    poster: z.string().optional(),
-    draft: z.boolean().default(false),
-  }),
-});
-
-export const collections = { work, projects, archive };
+export const collections = { work, projects };

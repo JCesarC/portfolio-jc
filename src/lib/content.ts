@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { defaultLocale, locales, type Locale } from '../i18n/ui';
 import { jobs } from '../data';
 
-type Entry = CollectionEntry<'work'> | CollectionEntry<'projects'> | CollectionEntry<'archive'>;
+type Entry = CollectionEntry<'work'> | CollectionEntry<'projects'>;
 
 /** Entries live at <locale>/<slug>; ids come from the glob loader. */
 export const localeOf = (entry: Entry) => entry.id.split('/')[0] as Locale;
@@ -21,10 +21,6 @@ export async function getWork(locale: Locale, job?: string) {
 
 export async function getProjects(locale: Locale) {
   return (await getCollection('projects', (e) => localeOf(e) === locale && visible(e.data.draft))).sort(byOrder);
-}
-
-export async function getArchive(locale: Locale) {
-  return (await getCollection('archive', (e) => localeOf(e) === locale && visible(e.data.draft))).sort(byOrder);
 }
 
 /**

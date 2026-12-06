@@ -5,6 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '@vercel/analytics/astro';
 import { htmlLang, localePath, locales, ogLocale, stripLocale, useTranslations, type Locale } from '../i18n/ui';
 import { content, site } from '../data';
 
@@ -71,8 +72,8 @@ const ogImage = new URL('/og.png', Astro.site);
         document.documentElement.classList.toggle('dark', dark);
       })();
     </script>
-    <!-- Vercel Web Analytics: cookieless page views (enable it in the Vercel project first). -->
-    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
+    <!-- Vercel Web Analytics: cookieless page views, grouped by route. Debug mode only in dev. -->
+    <Analytics />
   </head>
   <body class="min-h-dvh">
     <a
