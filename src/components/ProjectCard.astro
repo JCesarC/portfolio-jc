@@ -1,7 +1,10 @@
 ---
 /**
  * Home page project as a row: text on the left (aligned with the section heading), the product
- * screenshot on the right. On small screens the screenshot comes first.
+ * screenshot on the right. On small screens the card stacks as title and description, then the
+ * screenshot, then the stack and the actions, so each card opens with its name. On large screens
+ * the two text blocks sit in the middle rows of the left column; the 1fr rows above and below keep
+ * them centred against the screenshot, which spans all four rows.
  * Projects with a demo video link straight to it (`#demo` on the detail page).
  */
 import type { CollectionEntry } from 'astro:content';
@@ -29,8 +32,11 @@ const primary = `${btn} bg-(--color-ink) text-(--color-bg) hover:opacity-90`;
 const secondary = `${btn} border border-(--color-line) hover:bg-(--color-accent-soft)`;
 ---
 
-<article class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12" aria-labelledby={`project-${slug}`}>
-  <div class="lg:col-span-5">
+<article
+  class="grid items-center gap-y-6 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-12 lg:gap-y-0"
+  aria-labelledby={`project-${slug}`}
+>
+  <div class="lg:col-span-5 lg:col-start-1 lg:row-start-2">
     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
       <h3 id={`project-${slug}`} class="font-serif text-2xl font-semibold tracking-tight text-(--color-accent)">
         <a href={href} class="decoration-2 underline-offset-4 hover:underline">
@@ -52,10 +58,36 @@ const secondary = `${btn} border border-(--color-line) hover:bg-(--color-accent-
       </p>
     )}
     <p class="mt-4 leading-relaxed">{tagline}</p>
+  </div>
 
-    <div class="mt-5">
-      <Tags items={stack} />
-    </div>
+  {cover && (
+    // Same destination as the main action, so it stays out of the tab order.
+    <a
+      href={demoHref ?? href}
+      tabindex="-1"
+      aria-hidden="true"
+      class="relative block overflow-hidden rounded-xl border border-(--color-line) bg-(--color-surface) transition-colors hover:border-(--color-accent) lg:col-span-7 lg:col-start-6 lg:row-span-4 lg:row-start-1"
+    >
+      <Image
+        src={cover}
+        alt={coverAlt ?? ''}
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 64rem) 36rem, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
+        class="aspect-[2/1] w-full object-cover object-top"
+      />
+      {demoHref && (
+        <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+          <svg viewBox="0 0 12 12" class="size-2.5 fill-current">
+            <path d="M2.5 1.2v9.6L10.5 6z" />
+          </svg>
+          {duration}
+        </span>
+      )}
+    </a>
+  )}
+
+  <div class="lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:pt-5">
+    <Tags items={stack} />
 
     <div class="mt-6 flex flex-wrap gap-3">
       {demoHref ? (
@@ -85,30 +117,4 @@ const secondary = `${btn} border border-(--color-line) hover:bg-(--color-accent-
       )}
     </div>
   </div>
-
-  {cover && (
-    // Same destination as the main action, so it stays out of the tab order.
-    <a
-      href={demoHref ?? href}
-      tabindex="-1"
-      aria-hidden="true"
-      class="relative order-first block overflow-hidden rounded-xl border border-(--color-line) bg-(--color-surface) transition-colors hover:border-(--color-accent) lg:order-none lg:col-span-7"
-    >
-      <Image
-        src={cover}
-        alt={coverAlt ?? ''}
-        widths={[640, 960, 1280, 1600]}
-        sizes="(min-width: 64rem) 36rem, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)"
-        class="aspect-[2/1] w-full object-cover object-top"
-      />
-      {demoHref && (
-        <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-          <svg viewBox="0 0 12 12" class="size-2.5 fill-current">
-            <path d="M2.5 1.2v9.6L10.5 6z" />
-          </svg>
-          {duration}
-        </span>
-      )}
-    </a>
-  )}
 </article>
