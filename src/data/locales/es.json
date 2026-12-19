@@ -22,7 +22,7 @@
     "chiplo": {
       "role": "Desarrollador Full Stack",
       "location": "Remoto",
-      "context": "Fintech hipotecaria con dos productos: Chiplo (originación de hipotecas para agentes inmobiliarios y brokers) y Docupass (recolección de documentos y firma electrónica). Único ingeniero durante ~2 años tras una reducción de equipo, a cargo de ambos de punta a punta, desde funcionalidades hasta soporte en producción.",
+      "context": "Grupo fintech mexicano: Chiplo (originación de hipotecas) y Docupass (plataforma configurable de flujos de crédito para hipotecas y créditos automotrices). Único ingeniero de ambos durante ~2 años: funcionalidades, correcciones, releases y soporte en producción.",
       "bullets": [
         {
           "caseStudy": "llm-payment-capacity",
@@ -40,7 +40,7 @@
           "text": "Construí la red de socios inmobiliarios de Chiplo: registro de agencias y agentes, y proyectos de propiedades por agencia cuyos datos y documentos los asesores adjuntan al expediente hipotecario de cada cliente."
         },
         {
-          "text": "Mantuve la API principal en TypeScript/Express (flujos de solicitud, firma electrónica, consultas a buró de crédito, webhooks, notificaciones de error) y reemplacé builds y despliegues manuales con CI/CD en GitHub Actions en más de 10 repos."
+          "text": "Mantuve la API principal en TypeScript/Express (flujos de solicitud de crédito, consultas a buró de crédito, webhooks, notificaciones de error) y reemplacé builds y despliegues manuales con CI/CD en GitHub Actions en más de 10 repos."
         }
       ]
     },

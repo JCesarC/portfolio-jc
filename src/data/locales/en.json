@@ -22,7 +22,7 @@
     "chiplo": {
       "role": "Full Stack Developer",
       "location": "Remote",
-      "context": "Mortgage fintech with two products: Chiplo (mortgage origination for real-estate agents and brokers) and Docupass (document collection and e-signature). Sole engineer for ~2 years after a team downsizing, owning both end-to-end, from features to production support.",
+      "context": "Mexican fintech group: Chiplo (mortgage origination) and Docupass (configurable credit-workflow platform for mortgages and auto loans). Sole engineer on both for ~2 years: features, fixes, releases and production support.",
       "bullets": [
         {
           "caseStudy": "llm-payment-capacity",
@@ -40,7 +40,7 @@
           "text": "Built Chiplo’s real-estate partner network: agency and agent registration, plus per-agency property projects whose data and documents advisors attach to each client’s mortgage file."
         },
         {
-          "text": "Maintained the core TypeScript/Express API (application workflows, e-signatures, credit-bureau checks, webhooks, error notifications) and replaced manual builds and deploys with GitHub Actions CI/CD across 10+ repos."
+          "text": "Maintained the core TypeScript/Express API (credit application workflows, credit-bureau checks, webhooks, error notifications) and replaced manual builds and deploys with GitHub Actions CI/CD across 10+ repos."
         }
       ]
     },
