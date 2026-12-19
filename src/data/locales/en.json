@@ -22,7 +22,7 @@
     "chiplo": {
       "role": "Full Stack Developer",
       "location": "Remote",
-      "context": "Fintech building two credit products: Chiplo (mortgage origination) and Docupass (configurable credit-workflow platform for mortgages and auto loans). Sole engineer on both for ~2 years: features, fixes, releases and production support.",
+      "context": "Fintech with two products: Chiplo (mortgage origination) and Docupass (platform for configurable client workflows: data, documents and process stages). Sole engineer on both for ~2 years.",
       "bullets": [
         {
           "caseStudy": "llm-payment-capacity",

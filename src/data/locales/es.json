@@ -22,7 +22,7 @@
     "chiplo": {
       "role": "Desarrollador Full Stack",
       "location": "Remoto",
-      "context": "Fintech que desarrolla dos productos de crédito: Chiplo (originación de hipotecas) y Docupass (plataforma configurable de flujos de crédito para hipotecas y créditos automotrices). Único ingeniero de ambos durante ~2 años: funcionalidades, correcciones, releases y soporte en producción.",
+      "context": "Fintech con dos productos: Chiplo (originación de hipotecas) y Docupass (plataforma de flujos de clientes configurables: datos, documentos y etapas del proceso). Único ingeniero de ambos durante ~2 años.",
       "bullets": [
         {
           "caseStudy": "llm-payment-capacity",
