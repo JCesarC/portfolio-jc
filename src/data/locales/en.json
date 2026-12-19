@@ -22,7 +22,7 @@
     "chiplo": {
       "role": "Full Stack Developer",
       "location": "Remote",
-      "context": "Mexican fintech group: Chiplo (mortgage origination) and Docupass (configurable credit-workflow platform for mortgages and auto loans). Sole engineer on both for ~2 years: features, fixes, releases and production support.",
+      "context": "Fintech building two credit products: Chiplo (mortgage origination) and Docupass (configurable credit-workflow platform for mortgages and auto loans). Sole engineer on both for ~2 years: features, fixes, releases and production support.",
       "bullets": [
         {
           "caseStudy": "llm-payment-capacity",
