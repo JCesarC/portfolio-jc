@@ -66,8 +66,8 @@ defined with AWS CDK in `infra/`. They never go in the repo: keep them in a loca
 
 ```sh
 cd infra && npm ci
-AWS_PROFILE=jcc-macro npm run deploy       # creates the stack, writes cdk-outputs.json
-AWS_PROFILE=jcc-macro npm run media:sync   # uploads ../media/ to the bucket
+AWS_PROFILE=your-profile npm run deploy       # creates the stack, writes cdk-outputs.json
+AWS_PROFILE=your-profile npm run media:sync   # uploads ../media/ to the bucket
 ```
 
 Set the `MediaBaseUrl` output as `PUBLIC_MEDIA_BASE_URL` (hosting provider and `.env`). Videos use

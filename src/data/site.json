@@ -26,7 +26,6 @@
         "AWS Lambda",
         "S3",
         "MongoDB",
-        "PostgreSQL",
         "Redis",
         "React",
         "Next.js",
@@ -38,7 +37,7 @@
       "company": "Freelance",
       "start": "2021-08",
       "end": "2022-01",
-      "stack": ["Node.js", "Express", "TypeORM", "PostgreSQL", "Angular", "TypeScript"]
+      "stack": ["Node.js", "Express", "TypeORM", "MySQL", "Angular", "TypeScript"]
     }
   ],
   "education": [
