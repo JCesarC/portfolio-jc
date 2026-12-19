@@ -40,7 +40,10 @@
           "text": "Built Chiplo’s real-estate partner network: agency and agent registration, plus per-agency property projects whose data and documents advisors attach to each client’s mortgage file."
         },
         {
-          "text": "Maintained the core TypeScript/Express API (credit application workflows, credit-bureau checks, webhooks, error notifications) and replaced manual builds and deploys with GitHub Actions CI/CD across 10+ repos."
+          "text": "Integrated Mifiel e-signatures into a credit-application platform we built for a lending client: applications were uploaded for signing automatically and, once every party had signed, the signed files were pulled from Mifiel’s API into Docupass."
+        },
+        {
+          "text": "Maintained the core TypeScript/Express API (credit application workflows, credit-bureau checks, Mifiel e-signatures, webhooks, error notifications) and replaced manual builds and deploys with GitHub Actions CI/CD across 10+ repos."
         }
       ]
     },
