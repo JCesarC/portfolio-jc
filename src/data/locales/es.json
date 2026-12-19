@@ -43,7 +43,7 @@
           "text": "Integré la firma electrónica de Mifiel en una plataforma de solicitudes de crédito que construimos para un cliente financiero: las solicitudes se cargaban para firma automáticamente y, cuando todas las partes firmaban, los archivos firmados se descargaban de la API de Mifiel directo a Docupass."
         },
         {
-          "text": "Mantuve la API principal en TypeScript/Express (flujos de solicitud de crédito, consultas a buró de crédito, firma electrónica con Mifiel, webhooks, notificaciones de error) y reemplacé builds y despliegues manuales con CI/CD en GitHub Actions en más de 10 repos."
+          "text": "Mantuve el backend de ambas plataformas: varias APIs y servicios en TypeScript/Express (flujos de solicitud de crédito, consultas a buró de crédito, firma electrónica con Mifiel, webhooks, notificaciones de error), y reemplacé los despliegues manuales con CI/CD en GitHub Actions en más de 10 repos."
         }
       ]
     },
